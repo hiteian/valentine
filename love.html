@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+/* Buttons Mobile Friendly */
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    background: white;
+    color: #ff4d6d;
+    width: 200px;
+}
+
+/* Photo Gallery Mobile */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 140px;
+    border-radius: 15px;
+    margin: 8px;
+}
+
+/* Love Letter */
+.letter {
+    max-width: 500px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    <h1>Hello Viktu 💕</h1>
+    <h2>There is a surprise for you</h2>
+    <button onclick="nextPage(2)">Click for Surprise 🎁</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <button onclick="yesClicked()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😝</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+    <h1>Our Memories 📸</h1>
+
+    <div class="Desktop">
+        <img src="1.jpg">
+        <img src="2.jpg">
+        <img src="3.jpg">
+    </div>
+
+    <button onclick="nextPage(4)">Next ➡</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+    <h1>Love Letter 💌</h1>
+
+    <div class="letter">
+        Dear Viktu ❤️ <br><br>
+        You make my life brighter and happier.  
+        Every moment with you is special.  
+        I’m lucky to have you.  
+        I love you forever 💕
+    </div>
+
+    <button onclick="nextPage(5)">Next ➡</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5">
+    <h1>For You 🌹</h1>
+    <h2>Happy Valentine’s Day ❤️</h2>
+</div>
+
+<script>
+
+/* Page Navigation */
+function nextPage(page) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + page).classList.add("active");
+}
+
+function yesClicked() {
+    nextPage(3);
+}
+
+/* Runaway NO Button */
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+}
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
+
+
+
